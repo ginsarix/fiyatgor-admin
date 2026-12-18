@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { BarcodeTypesField } from "@/components/barcode-types-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -243,6 +244,7 @@ function ProfileRouteComponent() {
       priceField: cachedFirm?.priceField ?? "fiyat1",
       maxProductNameCharacters: cachedFirm?.maxProductNameCharacters ?? null,
       discountsEnabled: cachedFirm?.discountsEnabled ?? false,
+      barcodeTypes: cachedFirm?.barcodeTypes,
     },
   });
 
@@ -260,6 +262,7 @@ function ProfileRouteComponent() {
         priceField: data.firm.priceField,
         maxProductNameCharacters: data.firm.maxProductNameCharacters,
         discountsEnabled: data.firm.discountsEnabled,
+        barcodeTypes: data.firm.barcodeTypes,
       });
     }
   }, [firmQuery.data, resetFirm]);
@@ -641,6 +644,21 @@ function ProfileRouteComponent() {
                 </Field>
               </div>
             </div>
+
+            <Separator />
+
+            <Controller
+              control={firmControl}
+              name="barcodeTypes"
+              render={({ field }) => (
+                <BarcodeTypesField
+                  value={field.value ?? []}
+                  onChange={field.onChange}
+                  error={firmErrors.barcodeTypes?.message}
+                  idPrefix="barcode-type"
+                />
+              )}
+            />
 
             <Separator />
 

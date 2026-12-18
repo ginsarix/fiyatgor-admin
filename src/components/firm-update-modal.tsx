@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
+import { BarcodeTypesField } from "@/components/barcode-types-field";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -123,7 +124,7 @@ export function FirmUpdateModal() {
         }
       }}
     >
-      <DialogContent className="w-full max-w-[90vw] md:max-w-[600px]">
+      <DialogContent className="max-h-[90vh] w-full max-w-[90vw] overflow-y-auto md:max-w-[600px]">
         <form
           className="contents"
           noValidate
@@ -218,6 +219,21 @@ export function FirmUpdateModal() {
           </div>
 
           <Separator />
+          <Controller
+            control={control}
+            name="barcodeTypes"
+            render={({ field }) => (
+              <BarcodeTypesField
+                value={field.value ?? []}
+                onChange={field.onChange}
+                error={errors.barcodeTypes?.message}
+                idPrefix="firm-barcode-type"
+              />
+            )}
+          />
+
+          <Separator />
+
           <div>
             <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               İndirim Ayarları
