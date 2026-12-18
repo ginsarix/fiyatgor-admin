@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+// no defaults here: a form that doesn't have a field would send the default and overwrite the
+// stored value
 export const editFirmSchema = z.object({
   firmCode: z.string().optional(),
   name: z.string().optional(),
@@ -46,7 +48,6 @@ export const editFirmSchema = z.object({
       "fiyat9",
       "fiyat10",
     ])
-    .default("fiyat1")
     .optional(),
 
   maxProductNameCharacters: z.preprocess(
@@ -61,8 +62,7 @@ export const editFirmSchema = z.object({
       .positive({
         error: "Ürün adı uzunluğu geçerli bir sayı olmalıdır",
       })
-      .nullish()
-      .default(null),
+      .nullish(),
   ),
 
   discountsEnabled: z.boolean().optional(),

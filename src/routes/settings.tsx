@@ -49,7 +49,7 @@ import { FIRM_PLACEHOLDERS } from "@/constants/firmFormPlaceholders";
 import { firmQueryKey, meQueryKey } from "@/constants/queryKeys";
 import { apiErrorMessage } from "@/lib/api-error";
 import { showFirmSavedToast } from "@/lib/firm-saved-toast";
-import { filterEmptyFields } from "@/lib/utils";
+import { firmSettingsPayload } from "@/lib/firm-settings-payload";
 import { sessionAtom } from "@/state/atoms/session";
 import { store } from "@/state/store";
 import { editFirmSchema } from "@/validations/zod-schemas";
@@ -293,7 +293,7 @@ function ProfileRouteComponent() {
 
   const firmMutation = useMutation({
     mutationFn: async (data: FirmFormValues) => {
-      const payload = filterEmptyFields(data);
+      const payload = firmSettingsPayload(data);
       return (
         await axios.patch<{
           message: string;

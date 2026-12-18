@@ -107,7 +107,10 @@ export function FirmUpdateModal() {
       .getQueryData<{ message: string; firms: Firm[] }>([firmsQueryKey])
       ?.firms.find((firm) => firm.id === selectedFirmId);
 
-    if (firm) reset(firm);
+    // the firm list doesn't include the DIA credentials, leaving them empty keeps the stored ones
+    if (firm) {
+      reset({ ...firm, diaUsername: "", diaPassword: "", diaApiKey: "" });
+    }
   }, [reset, queryClient, selectedFirmId]);
 
   return (
