@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BARCODE_TYPES } from "@/constants/barcodeTypes";
 
 export const editFirmSchema = z.object({
   firmCode: z.string().optional(),
@@ -66,6 +67,11 @@ export const editFirmSchema = z.object({
   ),
 
   discountsEnabled: z.boolean().optional(),
+
+  barcodeTypes: z
+    .array(z.enum(BARCODE_TYPES))
+    .min(1, { error: "En az bir barkod türü seçilmelidir" })
+    .optional(),
 });
 
 export const stockRowSchema = z.object({

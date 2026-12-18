@@ -1,3 +1,5 @@
+import type { BarcodeType } from "@/constants/barcodeTypes";
+
 export type Firm = {
   id: number;
   firmCode: string;
@@ -21,6 +23,7 @@ export type Firm = {
     | "fiyat10";
   maxProductNameCharacters: number | null;
   discountsEnabled: boolean;
+  barcodeTypes: BarcodeType[];
   estimatedNextSyncCost: string | null;
   createdAt: string;
   updatedAt: string | null;
